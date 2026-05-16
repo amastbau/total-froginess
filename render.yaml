@@ -1,0 +1,16 @@
+services:
+  - type: web
+    runtime: docker
+    name: total-froginess
+    plan: free
+    dockerfilePath: chatbot/Dockerfile
+    dockerContext: chatbot
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APPROVAL_CODE
+        sync: false
+      - key: ACCESS_TOKEN
+        sync: false
+      - key: HOST
+        value: "0.0.0.0"

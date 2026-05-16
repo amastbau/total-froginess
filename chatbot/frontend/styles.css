@@ -1,0 +1,290 @@
+:root {
+  --bg: #f4f1ea;
+  --bg-alt: #ece7da;
+  --ink: #2e2a22;
+  --accent: #4c8a3e;
+  --accent-2: #d9743c;
+  --user: #e8dec0;
+  --bot: #fffdf7;
+  --tool: #eef1eb;
+  --error: #b3382c;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#banner {
+  background: var(--bg-alt);
+  border-bottom: 1px solid #d8d3c4;
+  padding: 0.6rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  font-family: var(--font-display);
+}
+
+#banner .title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+#banner .frog {
+  font-size: 1.4rem;
+}
+
+#banner .subtitle {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--accent);
+  color: white;
+  vertical-align: middle;
+  font-family: var(--font-body);
+}
+
+.budgets {
+  display: flex;
+  gap: 1rem;
+}
+
+.bar-wrap {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+.bar-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b6354;
+}
+
+.bar {
+  width: 120px;
+  height: 8px;
+  background: #d8d3c4;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.bar .fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.bar .fill.total {
+  background: var(--accent-2);
+}
+
+.bar-amt {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.role-picker {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.role-picker select,
+.role-picker button {
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+}
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.msg {
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-width: 78%;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.msg.bot {
+  align-self: flex-start;
+  background: var(--bot);
+}
+
+.msg.system {
+  align-self: center;
+  background: transparent;
+  color: #6b6354;
+  font-style: italic;
+  box-shadow: none;
+  font-size: 0.85rem;
+}
+
+.msg.error {
+  align-self: center;
+  background: #f5d6d1;
+  color: var(--error);
+  font-size: 0.85rem;
+  box-shadow: none;
+}
+
+.tool-card {
+  align-self: flex-start;
+  background: var(--tool);
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  max-width: 78%;
+  font-size: 0.85rem;
+  font-family: ui-monospace, monospace;
+}
+
+.tool-card.error {
+  border-left-color: var(--error);
+}
+
+.tool-card summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tool-card pre {
+  margin: 0.4rem 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.78rem;
+  color: #3a352b;
+}
+
+#composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-alt);
+  border-top: 1px solid #d8d3c4;
+}
+
+#composer textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #c9c3b1;
+  resize: none;
+}
+
+#composer textarea:disabled {
+  background: #e7e2d4;
+  color: #888;
+}
+
+#composer button {
+  font: inherit;
+  font-weight: bold;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 1.2rem;
+  cursor: pointer;
+}
+
+#composer button:disabled {
+  background: #888;
+  cursor: not-allowed;
+}
+
+dialog#approval-modal {
+  border: none;
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-body);
+  min-width: 320px;
+}
+
+dialog#approval-modal::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+dialog h3 {
+  font-family: var(--font-display);
+  margin-top: 0;
+}
+
+dialog label {
+  display: block;
+  margin: 0.8rem 0;
+}
+
+dialog input {
+  display: block;
+  width: 100%;
+  padding: 0.4rem;
+  font: inherit;
+  margin-top: 0.2rem;
+}
+
+dialog menu {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+dialog button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #c9c3b1;
+  background: white;
+  cursor: pointer;
+}
+
+dialog button[type="submit"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.85rem;
+}
