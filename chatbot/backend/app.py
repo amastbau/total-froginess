@@ -12,9 +12,10 @@ import asyncio
 import json
 from typing import AsyncIterator
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
@@ -29,6 +30,25 @@ from .session import Session
 
 
 app = FastAPI(title="Total Froginess Chatbot")
+
+
+class AccessGate(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        token = settings.access_token
+        if not token:
+            return await call_next(request)
+        path = request.url.path
+        if not path.startswith("/api") or path == "/api/login":
+            return await call_next(request)
+        got = request.cookies.get("access_token") or request.headers.get(
+            "authorization", ""
+        ).removeprefix("Bearer ").strip()
+        if got != token:
+            return JSONResponse(status_code=401, content={"detail": "unauthorized"})
+        return await call_next(request)
+
+
+app.add_middleware(AccessGate)
 
 budget = BudgetTracker()
 session = Session()
@@ -50,6 +70,17 @@ class ChatRequest(BaseModel):
 class ApproveRequest(BaseModel):
     code: str
     purpose: str = Field(description="'budget' | 'tool:<name>'")
+
+
+@app.post("/api/login")
+async def login(request: Request) -> JSONResponse:
+    body = await request.json()
+    token = body.get("token", "")
+    if not settings.access_token or token == settings.access_token:
+        resp = JSONResponse({"ok": True})
+        resp.set_cookie("access_token", token, httponly=True, samesite="strict")
+        return resp
+    raise HTTPException(status_code=403, detail="wrong password")
 
 
 @app.get("/api/status")

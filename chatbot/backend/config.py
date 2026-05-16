@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     host: str = "127.0.0.1"
     port: int = 8000
+    access_token: str = ""
 
     @property
     def workspace_dir(self) -> Path:

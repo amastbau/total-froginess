@@ -286,5 +286,36 @@ function parseSSE(chunk) {
   }
 }
 
-refreshStatus();
-appendMsg("system", "the questmaster awaits. what shall we build?");
+const loginModal = document.getElementById("login-modal");
+const loginForm = document.getElementById("login-form");
+const loginPw = document.getElementById("login-pw");
+const loginErr = document.getElementById("login-error");
+
+async function boot() {
+  const r = await fetch("/api/status");
+  if (r.status === 401) {
+    loginModal.showModal();
+    return;
+  }
+  await refreshStatus();
+  appendMsg("system", "the questmaster awaits. what shall we build?");
+}
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  loginErr.textContent = "";
+  const r = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token: loginPw.value }),
+  });
+  if (!r.ok) {
+    loginErr.textContent = "wrong password";
+    return;
+  }
+  loginModal.close();
+  await refreshStatus();
+  appendMsg("system", "the questmaster awaits. what shall we build?");
+});
+
+boot();
