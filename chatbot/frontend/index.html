@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Total Froginess — Questmaster</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="banner">
+      <div class="title">
+        <span class="frog">🐸</span> Total Froginess
+        <span class="subtitle" id="role-pill">questmaster</span>
+      </div>
+      <div class="budgets">
+        <div class="bar-wrap" title="this session ($5 cap)">
+          <div class="bar-label">session</div>
+          <div class="bar"><div class="fill" id="session-fill"></div></div>
+          <div class="bar-amt" id="session-amt">$0.00</div>
+        </div>
+        <div class="bar-wrap" title="all-time ($100 cap)">
+          <div class="bar-label">total</div>
+          <div class="bar"><div class="fill total" id="total-fill"></div></div>
+          <div class="bar-amt" id="total-amt">$0.00</div>
+        </div>
+      </div>
+      <div class="role-picker">
+        <label>role: </label>
+        <select id="role-select">
+          <option value="questmaster">questmaster + coding-mentor</option>
+          <option value="coding-mentor">coding mentor</option>
+          <option value="story-time">story time</option>
+        </select>
+        <button id="reset-btn" type="button">new quest</button>
+      </div>
+    </header>
+
+    <main id="chat"></main>
+
+    <form id="composer">
+      <textarea
+        id="input"
+        rows="2"
+        placeholder="ask the questmaster..."
+        autofocus
+      ></textarea>
+      <button type="submit" id="send-btn">send</button>
+    </form>
+
+    <dialog id="approval-modal">
+      <form method="dialog" id="approval-form">
+        <h3 id="approval-title">Parent approval needed</h3>
+        <p id="approval-reason"></p>
+        <label>
+          approval code:
+          <input type="password" id="approval-code" autocomplete="off" />
+        </label>
+        <div id="approval-error" class="error"></div>
+        <menu>
+          <button type="button" id="approval-cancel">cancel</button>
+          <button type="submit" id="approval-submit">approve</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
